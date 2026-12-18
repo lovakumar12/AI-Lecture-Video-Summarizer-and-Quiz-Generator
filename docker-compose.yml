@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lecture-intelligence-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - STORAGE_DIR=/app/storage
+      - DATABASE_URL=sqlite:////app/storage/lecture_intelligence.db
+    volumes:
+      - ./storage:/app/storage
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: lecture-intelligence-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

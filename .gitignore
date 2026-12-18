@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local storage & SQLite database
+storage/*.db*
+storage/uploads/*
+storage/audio/*
+storage/exports/*
+!storage/**/.gitkeep
+*.tsbuildinfo
+.vscode/
